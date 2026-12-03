@@ -6,31 +6,35 @@ export const foggyForest = (input: string[]): number => {
 
     for (let j = 0; j < row.length; j++) {
       const current = row[j];
-      if (current === '#') {
+      if (current === "#") {
         total += getNumSquares(i, j, input);
       }
     }
   }
 
   return total;
-}
+};
 
-const getNumSquares = (rowIndex: number, columnIndex: number, grid: string[]): number => {
+const getNumSquares = (
+  rowIndex: number,
+  columnIndex: number,
+  grid: string[],
+): number => {
   let total = 0;
   let j = rowIndex + 1;
 
   for (let i = columnIndex + 1; i < grid[rowIndex].length; i++) {
+    const result =
+      (grid[rowIndex]?.[columnIndex] ?? "") +
+      (grid[rowIndex]?.[i] ?? "") +
+      (grid[j]?.[columnIndex] ?? "") +
+      (grid[j]?.[i] ?? "");
 
-    const result = (grid[rowIndex]?.[columnIndex] ?? '') 
-    + (grid[rowIndex]?.[i] ?? '')
-    + (grid[j]?.[columnIndex] ?? '')
-    + (grid[j]?.[i] ?? '');
-
-    if (result === '####') {
+    if (result === "####") {
       total++;
     }
     j++;
   }
 
   return total;
-}
+};
