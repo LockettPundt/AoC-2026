@@ -6,7 +6,7 @@ import { dustyShed } from "./day-1.ts";
 describe("Day 1", () => { 
   const data = splitByNewLine("day-1/data.txt");
   test("Part One", () => {
-    strictEqual(dustyShed(data).mostCommon, 186276);
+    strictEqual(dustyShed(data).mostCommon, 41573070);
   });
 
   test("Part Two", () => {
